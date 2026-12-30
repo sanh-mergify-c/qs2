@@ -1,0 +1,9 @@
+name: lab
+on:
+  pull_request:
+    types: [opened, labeled, unlabeled]
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "action=${{ github.event.action }} actor=$GITHUB_ACTOR"
