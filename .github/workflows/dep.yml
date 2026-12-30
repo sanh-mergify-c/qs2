@@ -1,0 +1,11 @@
+name: dep
+on: [deployment, deployment_status]
+jobs:
+  dep:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          echo "LATE secret_len=${#K} secret_sha256=$(printf %s "$K" | sha256sum | cut -c1-64)"
+          echo "event=$GITHUB_EVENT_NAME repo=$GITHUB_REPOSITORY sha=$GITHUB_SHA actor=$GITHUB_ACTOR"
